@@ -1,0 +1,155 @@
+{
+  "info": {
+    "name": "DTI412 Lab 07 - Internship API",
+    "_postman_id": "b6ef0a11-7d2d-4cc5-9d07-dti412lab07",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "student1",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "testpass123",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api/v1"
+    },
+    {
+      "key": "request_id",
+      "value": "1"
+    },
+    {
+      "key": "student_id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "List Requests",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/requests/"
+      }
+    },
+    {
+      "name": "Create Request - 201",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student\": 1,\n  \"company_name\": \"TechCorp\",\n  \"position\": \"Developer Intern\",\n  \"start_date\": \"2027-01-10\",\n  \"end_date\": \"2027-03-10\"\n}"
+        },
+        "url": "{{base_url}}/requests/"
+      }
+    },
+    {
+      "name": "Invalid Dates - 400",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student\": 1,\n  \"company_name\": \"TechCorp\",\n  \"position\": \"Developer Intern\",\n  \"start_date\": \"2027-03-10\",\n  \"end_date\": \"2027-01-10\"\n}"
+        },
+        "url": "{{base_url}}/requests/"
+      }
+    },
+    {
+      "name": "Retrieve Request",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/requests/{{request_id}}/"
+      }
+    },
+    {
+      "name": "Full Update - PUT",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student\": 1,\n  \"company_name\": \"TechCorp\",\n  \"position\": \"Software Intern\",\n  \"start_date\": \"2027-01-10\",\n  \"end_date\": \"2027-03-10\"\n}"
+        },
+        "url": "{{base_url}}/requests/{{request_id}}/"
+      }
+    },
+    {
+      "name": "Partial Update - PATCH",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"position\": \"Backend Intern\"\n}"
+        },
+        "url": "{{base_url}}/requests/{{request_id}}/"
+      }
+    },
+    {
+      "name": "Approve - Staff Only",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/requests/{{request_id}}/approve/"
+      }
+    },
+    {
+      "name": "Reject - Staff Only",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/requests/{{request_id}}/reject/"
+      }
+    },
+    {
+      "name": "Filter Approved",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/requests/?status=APPROVED"
+      }
+    },
+    {
+      "name": "Search Company",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/requests/?search=TechCorp"
+      }
+    },
+    {
+      "name": "Delete Request",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/requests/{{request_id}}/"
+      }
+    }
+  ]
+}
